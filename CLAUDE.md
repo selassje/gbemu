@@ -153,11 +153,12 @@ non-modular translation unit for the `EMSCRIPTEN` case only (guarded in
 `src/CMakeLists.txt`); `libgbemu`'s own modules are unaffected either way
 since they never see SDL flags.
 
-`CMAKE_CXX_MODULE_STD=ON` + `CMAKE_EXPERIMENTAL_CXX_IMPORT_STD=f35a9ac6-...`
-(same cache variables `libgbemu`'s own `_linux`-suffixed clang presets use)
-is required for `import std;` to resolve under Emscripten - without it, `import
-std;` fails with "module 'std' not found" even though plain named-module
-scanning/building otherwise works.
+`import std;` resolves under Emscripten with no extra cache variables: since
+CMake 4.5 (this repo's `cmake_minimum_required`), `import std` is available to
+all C++20 code with module scanning, so the old
+`CMAKE_CXX_MODULE_STD=ON` + `CMAKE_EXPERIMENTAL_CXX_IMPORT_STD=<uuid>` gate the
+presets used to set is gone (`CMAKE_CXX_MODULE_STD` is no longer a CMake
+variable at all).
 
 SDL3 comes from Emscripten's own port (`-sUSE_SDL=3` compile+link flags, set
 in `src/CMakeLists.txt` when `EMSCRIPTEN` is set) instead of Conan - Conan's
@@ -255,20 +256,6 @@ exercising it headlessly. Both should come back once real tests
 exist - re-add `ENABLE_TESTS` wiring plus a `tests/` directory, then restore
 the `Run Tests`/`Generate Coverage Report`/`Upload Coverage to Codecov` steps
 `.github/workflows/ci.yml` had in `libgbemu` before trimming them here.
-
-**Known-harmless CMake diagnostic on `dev_ninja_clang_tidy`/other
-Windows+Clang presets**: `CMake Error: Disagreement of the location of the
-'std' module` printed 2-3 times during configure, referencing
-`external/libgbemu/src/CMakeFiles/libgbemu.dir/std.pcm` vs.
-`src/CMakeFiles/gbemu.dir/std.pcm`. Cosmetic, not fatal (seen in a
-real CI run that built 28/36 targets past it and only failed on an unrelated
-`clang-tidy` finding) - it's `libgbemu`'s and this repo's `src/CMakeLists.txt`
-each independently attaching their own copy of the manual clang+MSVC-STL
-`std.ixx` workaround (see comment there) for their own target, which only
-matters here because this is the first time that workaround is shared by
-*two different targets* in one build rather than `libgbemu`'s usual
-single-target case. Worth revisiting if CMake ever escalates this from a
-diagnostic to a real error.
 
 **`release_ninja_clang` needs `CMAKE_TRY_COMPILE_CONFIGURATION: Release`
 explicitly set (already in the preset)** - without it, CMake's own internal

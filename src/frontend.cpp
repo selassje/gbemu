@@ -482,9 +482,11 @@ App::handleVideoShortcut(Impl& impl, int scancode)
 #ifndef __EMSCRIPTEN__
 namespace {
 
-constexpr std::array<SDL_DialogFileFilter, 1> ROM_FILE_FILTERS = { {
-  { .name = "Game Boy ROM", .pattern = "gb;gbc" },
-} };
+constexpr std::array<SDL_DialogFileFilter, 1> ROM_FILE_FILTERS = {
+  {
+    { .name = "Game Boy ROM", .pattern = "gb;gbc" },
+  },
+};
 
 }
 
@@ -563,9 +565,11 @@ App::readStateFromFile(Impl& impl, const std::filesystem::path& path)
 #ifndef __EMSCRIPTEN__
 namespace {
 
-constexpr std::array<SDL_DialogFileFilter, 1> STATE_FILE_FILTERS = { {
-  { .name = "GbEmu", .pattern = "gbemu" },
-} };
+constexpr std::array<SDL_DialogFileFilter, 1> STATE_FILE_FILTERS = {
+  {
+    { .name = "GbEmu", .pattern = "gbemu" },
+  },
+};
 
 std::filesystem::path
 saveStatePath(const std::string& romPath)
@@ -733,9 +737,11 @@ App::renderVideoMenu(Impl& impl)
     return;
   }
   if (ImGui::BeginMenu("Size")) {
-    static constexpr std::array<const char*, 3> scaleShortcuts = { "F9",
-                                                                   "F10",
-                                                                   "F11" };
+    static constexpr std::array<const char*, 3> scaleShortcuts = {
+      "F9",
+      "F10",
+      "F11",
+    };
     for (std::size_t i = 0; i < VIDEO_SCALE_OPTIONS.size(); ++i) {
       const int scale = VIDEO_SCALE_OPTIONS.at(i);
       const std::string label = std::to_string(scale * 100) + "%";
