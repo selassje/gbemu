@@ -192,6 +192,7 @@
       "toolchainFile": "$env{EMSDK}/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake",
       "binaryDir": "${sourceDir}/builds/dev_ninja_emscripten/build",
       "cacheVariables": {
+        "CMAKE_CXX_MODULE_STD": "ON",
         "CMAKE_BUILD_TYPE": "Debug"
       }
     },
@@ -251,6 +252,7 @@
       "toolchainFile": "$env{EMSDK}/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake",
       "binaryDir": "${sourceDir}/builds/release_ninja_emscripten/build",
       "cacheVariables": {
+        "CMAKE_CXX_MODULE_STD": "ON",
         "CMAKE_BUILD_TYPE": "Release"
       }
     },
@@ -262,6 +264,7 @@
       "toolchainFile": "$env{EMSDK}/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake",
       "binaryDir": "${sourceDir}/builds/release_ninja_emscripten_windows/build",
       "cacheVariables": {
+        "CMAKE_CXX_MODULE_STD": "ON",
         "CMAKE_BUILD_TYPE": "Release"
       }
     },

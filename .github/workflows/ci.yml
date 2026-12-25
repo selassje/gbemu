@@ -69,11 +69,11 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.x"
+          python-version: "3.14"
 
       - name: Install Conan
         run: |
-          pip install --only-binary :all: conan==2.31.1
+          pip install --only-binary :all: conan==2.36.0
           conan profile detect --force
 
       - name: Install cmake-format
@@ -133,11 +133,11 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.x"
+          python-version: "3.14"
 
       - name: Install Conan
         run: |
-          pip install --only-binary :all: conan==2.31.1
+          pip install --only-binary :all: conan==2.36.0
           conan profile detect --force
 
       - name: Configure
@@ -197,11 +197,11 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.x"
+          python-version: "3.14"
 
       - name: Install Conan
         run: |
-          pip install --only-binary :all: conan==2.31.1
+          pip install --only-binary :all: conan==2.36.0
           conan profile detect --force
 
       - name: Install cmake-format
@@ -264,11 +264,11 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.x"
+          python-version: "3.14"
 
       - name: Install Conan
         run: |
-          pip install --only-binary :all: conan==2.31.1
+          pip install --only-binary :all: conan==2.36.0
           conan profile detect --force
 
       - name: Configure

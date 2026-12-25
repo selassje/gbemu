@@ -153,12 +153,17 @@ non-modular translation unit for the `EMSCRIPTEN` case only (guarded in
 `src/CMakeLists.txt`); `libgbemu`'s own modules are unaffected either way
 since they never see SDL flags.
 
-`import std;` resolves under Emscripten with no extra cache variables: since
-CMake 4.5 (this repo's `cmake_minimum_required`), `import std` is available to
-all C++20 code with module scanning, so the old
-`CMAKE_CXX_MODULE_STD=ON` + `CMAKE_EXPERIMENTAL_CXX_IMPORT_STD=<uuid>` gate the
-presets used to set is gone (`CMAKE_CXX_MODULE_STD` is no longer a CMake
-variable at all).
+Since CMake 4.5 (this repo's `cmake_minimum_required`), `import std` is
+available to all C++20 code with module scanning, so the old
+`CMAKE_EXPERIMENTAL_CXX_IMPORT_STD=<uuid>` gate is gone from every preset.
+**The Emscripten presets still set `CMAKE_CXX_MODULE_STD=ON`**, though CMake
+itself no longer reads it: emsdk's own `Emscripten.cmake` toolchain file uses
+it as its opt-in to set `CMAKE_CXX_STDLIB_MODULES_JSON` (CMake's own
+compiler-detection path never fills that in for the Emscripten toolchain).
+Without it the build fails at dependency scanning with `CMake Error:
+CMAKE_CXX_STDLIB_MODULES_JSON set to empty string` (hit in CI on emsdk 6.0.x
+when this was first dropped). Remove it only if a future emsdk stops keying on
+it.
 
 SDL3 comes from Emscripten's own port (`-sUSE_SDL=3` compile+link flags, set
 in `src/CMakeLists.txt` when `EMSCRIPTEN` is set) instead of Conan - Conan's

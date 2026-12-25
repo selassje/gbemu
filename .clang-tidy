@@ -12,6 +12,7 @@ Checks: "*,
          -llvm-prefer-static-over-anonymous-namespace,
          -readability-redundant-declaration,
          -misc-include-cleaner,
+         -bugprone-std-exception-baseclass,
          "
 CheckOptions:
   misc-non-private-member-variables-in-classes.IgnorePublicMemberVariables: true
