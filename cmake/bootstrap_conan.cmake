@@ -59,6 +59,25 @@ if(DEFINED CMAKE_TOOLCHAIN_FILE AND NOT EXISTS "${CMAKE_TOOLCHAIN_FILE}")
          tools.cmake.cmaketoolchain:generator=Ninja)
   endif()
 
+  # When configuring from an already-activated MSVC dev shell (CI's
+  # setup-msvc-dev step, or a Developer PowerShell), make any Conan source build
+  # use that same VS install and toolset. Otherwise Conan's own vcvars picks the
+  # first VS 18 install vswhere reports and a generic -vcvars_ver=14.5, which
+  # broke on CI runners with both a preinstalled VS 2026 and the separately
+  # installed, toolset-pinned VSBuildTools ("VsDevCmd.bat encountered errors").
+  if(CMAKE_HOST_WIN32 AND DEFINED ENV{VSINSTALLDIR})
+    string(REPLACE "\\" "/" VS_INSTALL_DIR "$ENV{VSINSTALLDIR}")
+    string(REGEX REPLACE "/$" "" VS_INSTALL_DIR "${VS_INSTALL_DIR}")
+    list(APPEND CONAN_INSTALL_ARGS -c
+         "tools.microsoft.msbuild:installation_path=${VS_INSTALL_DIR}")
+    # VCToolsVersion is e.g. 14.52.37025: its second minor digit is the "update"
+    # Conan appends to vcvars_ver (14.5 + 2 = 14.52).
+    if("$ENV{VCToolsVersion}" MATCHES "^14\\.[0-9]([0-9])")
+      list(APPEND CONAN_INSTALL_ARGS -c
+           "tools.microsoft:msvc_update=${CMAKE_MATCH_1}")
+    endif()
+  endif()
+
   # A preset that wants clang sets CXX/CC in its "environment" block as a hint
   # for us to read here; the actual compiler selection then comes from this conf
   # (see architecture memory: clang links fine against the same MSVC-built
